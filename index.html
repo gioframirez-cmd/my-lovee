@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>for my love 💗</title>
+  <style>
+    /* SIMPLE & GUARANTEED TO WORK ON CP */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: #fff0ed;
+      font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      position: relative;
+    }
+    
+    /* flowers - simple and works everywhere */
+    .flower-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .flower {
+      position: absolute;
+      font-size: 2.2rem;
+      opacity: 0.5;
+      animation: float 15s infinite ease-in-out;
+    }
+    
+    .flower1 { top: 5%; left: 5%; animation-delay: 0s; }
+    .flower2 { top: 15%; right: 5%; animation-delay: 2s; }
+    .flower3 { bottom: 20%; left: 8%; animation-delay: 4s; }
+    .flower4 { bottom: 10%; right: 10%; animation-delay: 1s; }
+    .flower5 { top: 40%; left: 20%; animation-delay: 6s; }
+    .flower6 { top: 70%; right: 15%; animation-delay: 3s; }
+    .flower7 { bottom: 30%; left: 15%; animation-delay: 5s; }
+    .flower8 { top: 80%; left: 25%; animation-delay: 7s; }
+    
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    
+    /* main card - simple and clean */
+    .card {
+      background: rgba(255, 250, 245, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 40px 15px 40px 15px;
+      padding: 35px 20px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      border: 3px solid #ffd9d0;
+      box-shadow: 0 15px 30px rgba(200, 120, 110, 0.2);
+    }
+    
+    /* pages */
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    
+    .active-page {
+      display: flex;
+    }
+    
+    /* text styles */
+    h1, h2, p {
+      word-break: break-word;
+    }
+    
+    .greeting {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #5e3a3a;
+      line-height: 1.4;
+      margin: 20px 0;
+    }
+    
+    .verse-text {
+      font-size: 2.2rem;
+      font-family: 'Love Light', cursive, 'Segoe UI';
+      color: #ac5050;
+      margin: 15px 0;
+    }
+    
+    .message {
+      font-size: 1.5rem;
+      color: #7a4747;
+      line-height: 1.6;
+      margin: 15px 0;
+    }
+    
+    .small-message {
+      font-size: 1.3rem;
+      background: rgba(255, 235, 230, 0.9);
+      padding: 25px 18px;
+      border-radius: 35px 10px 35px 10px;
+      border: 3px dashed #ffada3;
+      margin: 15px 0;
+      width: 100%;
+    }
+    
+    .bible-verse {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #693c3c;
+      background: rgba(255, 245, 235, 0.9);
+      padding: 25px 15px;
+      border-radius: 40px 10px 40px 10px;
+      border: 3px solid #ffc2b3;
+      margin: 20px 0;
+      width: 100%;
+    }
+    
+    /* BUTTON - BIG and EASY TO TAP */
+    .next-btn {
+      background: #ff8a84;
+      color: white;
+      font-size: 1.8rem;
+      font-weight: bold;
+      padding: 18px 45px;
+      border: none;
+      border-radius: 60px 20px 60px 20px;
+      margin-top: 30px;
+      box-shadow: 0 7px 0 #9e6762;
+      width: 100%;
+      max-width: 300px;
+      cursor: pointer;
+      border: 2px solid white;
+      letter-spacing: 3px;
+      -webkit-appearance: none;
+    }
+    
+    .next-btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 3px 0 #9e6762;
+    }
+    
+    /* page dots */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #e6b0aa;
+      border: 2px solid white;
+    }
+    
+    .dot.active {
+      background: #ff5e5e;
+      transform: scale(1.3);
+      box-shadow: 0 0 15px #ff5e5e;
+    }
+    
+    /* hearts */
+    .heart {
+      font-size: 2.5rem;
+      animation: beat 1.8s infinite;
+    }
+    
+    @keyframes beat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    
+    .tiny-hearts {
+      font-size: 1.8rem;
+      margin: 15px 0;
+      word-spacing: 10px;
+    }
+    
+    /* simple countdown */
+    .exam-day {
+      font-size: 1.2rem;
+      background: rgba(255, 215, 215, 0.8);
+      padding: 12px 20px;
+      border-radius: 50px;
+      margin-top: 15px;
+      width: 100%;
+    }
+    
+    /* forever text */
+    .forever {
+      font-size: 1.3rem;
+      color: #9b6b6b;
+      letter-spacing: 5px;
+      margin-top: 20px;
+    }
+    
+    /* font for verse */
+    @import url('https://fonts.googleapis.com/css2?family=Love+Light&display=swap');
+  </style>
+</head>
+<body>
+  <!-- FLOWERS - simple and working -->
+  <div class="flower-bg">
+    <div class="flower flower1">🌸</div>
+    <div class="flower flower2">🌼</div>
+    <div class="flower flower3">🌺</div>
+    <div class="flower flower4">🌷</div>
+    <div class="flower flower5">🌸</div>
+    <div class="flower flower6">🌼</div>
+    <div class="flower flower7">🌺</div>
+    <div class="flower flower8">🌷</div>
+  </div>
+  
+  <!-- MAIN CARD -->
+  <div class="card">
+    
+    <!-- PAGE 1 -->
+    <div id="page1" class="page active-page">
+      <div class="heart">💗</div>
+      <div class="greeting">
+        HI LOVE<br>I MADE SIMPLE PROGRAM PO FOR YOU
+      </div>
+      <div class="tiny-hearts">
+        💖 💘 💝 💗
+      </div>
+      <button class="next-btn" onclick="nextPage(2)">next ➤</button>
+    </div>
+    
+    <!-- PAGE 2 -->
+    <div id="page2" class="page">
+      <div class="heart">🌷</div>
+      <h1 style="font-size: 2.5rem; color: #6e4141; margin: 15px 0; font-family: 'Love Light', cursive;">
+        you are my 1:3
+      </h1>
+      <h2 style="font-size: 2rem; color: #b35959; margin-bottom: 15px;">
+        my love
+      </h2>
+      <p style="font-size: 1.2rem; color: #b3736e; background: #ffe6e6; padding: 12px 20px; border-radius: 40px;">
+        ✿ my favorite verse, because I thank God for you ✿
+      </p>
+      <div style="font-size: 2rem; margin: 20px 0;">💞</div>
+      <button class="next-btn" onclick="nextPage(3)">next ➤</button>
+    </div>
+    
+    <!-- PAGE 3 -->
+    <div id="page3" class="page">
+      <div class="message">
+        <p style="margin-bottom: 15px;">
+          i just want to say that,
+        </p>
+        <p style="background: #ffdbd4; padding: 10px 15px; border-radius: 40px; display: inline-block; font-weight: bold; font-size: 1.6rem;">
+          falling in love with you
+        </p>
+        <p style="margin-top: 20px;">
+          is the best decision i ever done, nothing matters to me but you and your well being, and every day im alive i will always be aware of this.
+        </p>
+      </div>
+      
+      <p style="font-size: 1.6rem; color: #a15252; font-weight: bold; margin: 20px 0 5px;">
+        i love you the day i met you
+      </p>
+      <p style="font-size: 1.6rem; color: #a15252; font-weight: bold; margin-bottom: 15px;">
+        and i will love you the rest of my life.
+      </p>
+      
+      <span style="font-size: 3rem; display: block; margin: 10px 0; animation: beat 2s infinite;">∞</span>
+      
+      <button class="next-btn" onclick="nextPage(4)">next ➤</button>
+    </div>
+    
+    <!-- PAGE 4 -->
+    <div id="page4" class="page">
+      <div class="small-message">
+        <p style="font-size: 1.7rem; margin-bottom: 15px;">
+          forgive me na love
+        </p>
+        <p style="font-size: 1.7rem; margin-bottom: 15px;">
+          bati na po tayo please 🥺
+        </p>
+        <p style="font-size: 2rem; margin: 15px 0;">💌</p>
+        <p style="font-size: 1.6rem;">
+          and lets have a date on monday love
+        </p>
+        <p style="font-size: 1.6rem; margin-top: 10px;">
+          after exam ko
+        </p>
+      </div>
+      
+      <p style="font-size: 2rem; color: #c46b6b; font-weight: bold; margin: 10px 0;">
+        i love you
+      </p>
+      
+      <p style="font-family: 'Love Light', cursive; font-size: 1.9rem; color: #a15a5a; margin: 10px 0;">
+        date na po? 🌸💕
+      </p>
+      
+      <!-- simple countdown -->
+      <div id="examMessage" class="exam-day">
+        📖 See you on Monday my love! 💘
+      </div>
+      
+      <button class="next-btn" onclick="nextPage(5)">next ➤</button>
+    </div>
+    
+    <!-- PAGE 5 - FINAL with Philippians 1:3 -->
+    <div id="page5" class="page">
+      
+      <div style="display: flex; gap: 15px; justify-content: center; font-size: 2rem; margin-bottom: 10px;">
+        <span>🕊️</span>
+        <span>✨</span>
+        <span>🕊️</span>
+      </div>
+      
+      <div class="verse-text">
+        Philippians 1:3
+      </div>
+      
+      <div class="bible-verse">
+        “I thank my God every time I remember you.”
+      </div>
+      
+      <p style="font-family: 'Love Light', cursive; font-size: 1.9rem; color: #b14e4e; margin: 20px 0 10px;">
+        because you are my answered prayer 🙏💗
+      </p>
+      
+      <div style="font-size: 3rem; margin: 10px 0; animation: beat 1.8s infinite;">
+        💝
+      </div>
+      
+      <div class="forever">
+        ✦  f o r e v e r  ✦
+      </div>
+      
+      <p style="font-size: 1.2rem; color: #a06969; margin-top: 20px;">
+        always yours, always thankful.
+      </p>
+      
+      <p style="font-size: 1rem; color: #b18888; margin-top: 25px; border-top: 2px dashed #e6bcb4; padding-top: 20px;">
+        ⋆｡°✩ refresh to read again, my love ✩°｡⋆
+      </p>
+    </div>
+    
+    <!-- page indicator dots -->
+    <div class="dots">
+      <span id="dot1" class="dot active"></span>
+      <span id="dot2" class="dot"></span>
+      <span id="dot3" class="dot"></span>
+      <span id="dot4" class="dot"></span>
+      <span id="dot5" class="dot"></span>
+    </div>
+    
+    <p style="margin-top: 20px; font-size: 0.9rem; color: #cc9a9a;">
+      made with heart, just for you 💘
+    </p>
+  </div>
+  
+  <script>
+    // SIMPLE, CLEAN, WORKS ON CP
+    function nextPage(num) {
+      // hide all pages
+      document.getElementById('page1').classList.remove('active-page');
+      document.getElementById('page2').classList.remove('active-page');
+      document.getElementById('page3').classList.remove('active-page');
+      document.getElementById('page4').classList.remove('active-page');
+      document.getElementById('page5').classList.remove('active-page');
+      
+      // show selected page
+      document.getElementById('page'+num).classList.add('active-page');
+      
+      // update dots
+      document.getElementById('dot1').classList.remove('active');
+      document.getElementById('dot2').classList.remove('active');
+      document.getElementById('dot3').classList.remove('active');
+      document.getElementById('dot4').classList.remove('active');
+      document.getElementById('dot5').classList.remove('active');
+      
+      if (num === 1) document.getElementById('dot1').classList.add('active');
+      if (num === 2) document.getElementById('dot2').classList.add('active');
+      if (num === 3) document.getElementById('dot3').classList.add('active');
+      if (num === 4) document.getElementById('dot4').classList.add('active');
+      if (num === 5) document.getElementById('dot5').classList.add('active');
+      
+      // update hash
+      window.location.hash = 'page'+num;
+    }
+    
+    // check hash on load
+    function checkHash() {
+      if (window.location.hash === '#page2') nextPage(2);
+      else if (window.location.hash === '#page3') nextPage(3);
+      else if (window.location.hash === '#page4') nextPage(4);
+      else if (window.location.hash === '#page5') nextPage(5);
+      else nextPage(1);
+    }
+    
+    window.onload = checkHash;
+    window.onhashchange = checkHash;
+    
+    // exam message based on day
+    function setExamMessage() {
+      var examDiv = document.getElementById('examMessage');
+      if (examDiv) {
+        var today = new Date();
+        var day = today.getDay(); // 0 sun, 1 mon, etc.
+        
+        if (day === 1) {
+          examDiv.innerHTML = '🎒 TODAY IS EXAM DAY! good luck my love! i believe in you! 🍀✨';
+        } else if (day === 0) {
+          examDiv.innerHTML = '🌙 tomorrow is exam day! you will do great! 💗';
+        } else {
+          var daysLeft = day === 0 ? 1 : day === 1 ? 0 : day === 2 ? 6 : day === 3 ? 5 : day === 4 ? 4 : day === 5 ? 3 : day === 6 ? 2 : 0;
+          examDiv.innerHTML = '📖 ' + daysLeft + ' days until exam — then our date! 💘🌸';
+        }
+      }
+    }
+    
+    setExamMessage();
+    
+    // simple swipe for mobile
+    var touchStartX = 0;
+    var card = document.querySelector('.card');
+    
+    card.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }, {passive: true});
+    
+    card.addEventListener('touchend', function(e) {
+      var touchEndX = e.changedTouches[0].screenX;
+      var diff = touchEndX - touchStartX;
+      
+      // find current page
+      var currentPage = 1;
+      if (document.getElementById('page2').classList.contains('active-page')) currentPage = 2;
+      if (document.getElementById('page3').classList.contains('active-page')) currentPage = 3;
+      if (document.getElementById('page4').classList.contains('active-page')) currentPage = 4;
+      if (document.getElementById('page5').classList.contains('active-page')) currentPage = 5;
+      
+      // swipe left (next)
+      if (diff < -50 && currentPage < 5) {
+        nextPage(currentPage + 1);
+      }
+      
+      // swipe right (previous)
+      if (diff > 50 && currentPage > 1) {
+        nextPage(currentPage - 1);
+      }
+    }, {passive: true});
+    
+    console.log('ready love! 💗');
+  </script>
+</body>
+</html>
